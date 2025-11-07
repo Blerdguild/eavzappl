@@ -1,0 +1,12 @@
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+
+class CustomCacheManager {
+  static const key = 'customCacheKey';
+  static CacheManager instance = CacheManager(
+    Config(
+      key,
+      maxNrOfCacheObjects: 200,
+      stalePeriod: const Duration(days: 7),
+    ),
+  );
+}

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:eavzappl/utils/app_theme.dart';
 
+
 /// A screen that displays a grid of users who have viewed the current user's profile.
 class ViewReceivedScreen extends StatelessWidget {
   const ViewReceivedScreen({super.key});
@@ -24,9 +25,9 @@ class ViewReceivedScreen extends StatelessWidget {
       ),
       body: Obx(() {
         if (profileController.usersWhoViewedMe.isEmpty) {
-          return Center(
+          return const Center(
             child: Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding: EdgeInsets.all(16.0),
               child: Text(
                 'No one has viewed your profile yet.',
                 style: TextStyle(fontSize: 18, color: AppTheme.textGrey),

@@ -7,9 +7,11 @@ import 'package:eavzappl/authenticationScreen/login_screen.dart';
 import 'package:intl_phone_field/intl_phone_field.dart'; // Added for IntlPhoneField
 import 'package:eavzappl/controllers/location_controller.dart';
 import 'package:eavzappl/utils/app_constants.dart';
-import 'package:eavzappl/utils/app_theme.dart';
 
 import '../controllers/authentication_controller.dart';
+import 'package:eavzappl/utils/app_theme.dart';
+
+
 
 
 class RegistrationScreen extends StatefulWidget
@@ -158,7 +160,7 @@ class _RegistrationScreenState extends State<RegistrationScreen>
 
                     const SizedBox(height: 100,),
 
-                    Text(
+                    const Text(
                       "Create Account",
                       style: TextStyle(
                         fontSize: 30,
@@ -194,7 +196,7 @@ class _RegistrationScreenState extends State<RegistrationScreen>
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           IconButton(
-                            icon: Icon(Icons.photo_library, color: AppTheme.textGrey, size: 25),
+                            icon: const Icon(Icons.photo_library, color: AppTheme.textGrey, size: 25),
                             onPressed: () {
                               authenticationController.pickImageFromGallery();
                             },
@@ -202,7 +204,7 @@ class _RegistrationScreenState extends State<RegistrationScreen>
                           ),
                           const SizedBox(width: 40), // Increased spacing
                           IconButton(
-                            icon: Icon(Icons.camera_alt, color: AppTheme.textGrey, size: 25),
+                            icon: const Icon(Icons.camera_alt, color: AppTheme.textGrey, size: 25),
                             onPressed: () {
                               authenticationController.captureImageFromPhoneCamera();
                             },
@@ -216,72 +218,9 @@ class _RegistrationScreenState extends State<RegistrationScreen>
 
                     // Personal Info Title
                     const SizedBox(height: 30),
-                    Text("Personal Info", style: TextStyle(
+                    const Text("Personal Info", style: TextStyle(
                         fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textGrey)),
                     const SizedBox(height: 10),
-
-                    //Orientation Dropdown
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width - 40,
-                      child: DropdownButtonFormField<String>(
-                        decoration: InputDecoration(
-                          prefixIcon: Icon(Icons.swap_horiz_outlined, color: _isOrientationFinalized ? Colors.grey[700] : Colors.grey),
-                          hintText: "Orientation",
-                          hintStyle: TextStyle(color: _isOrientationFinalized ? Colors.grey[700] : Colors.grey, fontSize: 16),
-                          helperText: _isOrientationFinalized ? "Orientation selected and locked." : "Select carefully, this will be locked and cannot be changed later.",
-                          helperStyle: TextStyle(color: _isOrientationFinalized ? Colors.green : AppTheme.textGrey, fontSize: 12),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(Radius.circular(22.0)),
-                            borderSide: BorderSide(
-                              color: _isOrientationFinalized ? Colors.grey[700]! : Colors.grey,
-                            ),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(Radius.circular(22.0)),
-                            borderSide: BorderSide(
-                              color: _isOrientationFinalized ? Colors.grey[700]! : Colors.grey,
-                            ),
-                          ),
-                          disabledBorder: OutlineInputBorder( // Added for disabled state
-                            borderRadius: BorderRadius.all(Radius.circular(22.0)),
-                            borderSide: BorderSide(
-                              color: Colors.grey[700]!,
-                            ),
-                          ),
-                          contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                        ),
-                        value: selectedOrientation,
-                        isExpanded: true,
-                        icon: Icon(Icons.arrow_drop_down, color: _isOrientationFinalized ? Colors.grey[700] : Colors.grey),
-                        dropdownColor: Colors.black,
-                        style: TextStyle(color: _isOrientationFinalized ? Colors.grey[700] : Colors.white, fontSize: 16),
-                        items: orientationOptions.map((String value) {
-                          return DropdownMenuItem<String>(
-                            value: value,
-                            child: Text(value),
-                          );
-                        }).toList(),
-                        onChanged: _isOrientationFinalized
-                            ? null
-                            : (String? newValue) {
-                          setState(() {
-                            selectedOrientation = newValue;
-                            if (newValue != null) { // usernameController is always non-null
-                              String prefix = "$newValue ○ ";
-                              String currentUsername = usernameController.text;
-                              if (currentUsername.startsWith("Adam ○") || currentUsername.startsWith("Eve ○")) {
-                                currentUsername = currentUsername.substring(currentUsername.indexOf("○") + 1);
-                              }
-                              usernameController.text = prefix + currentUsername;
-                            }
-                          });
-                        },
-                      ),
-                    ),
-
-                    const SizedBox(
-                      height: 20,
-                    ),
 
                     // email
                     SizedBox(
@@ -483,6 +422,69 @@ class _RegistrationScreenState extends State<RegistrationScreen>
                       height: 20,
                     ),
 
+                    //Orientation Dropdown
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width - 40,
+                      child: DropdownButtonFormField<String>(
+                        decoration: InputDecoration(
+                          prefixIcon: Icon(Icons.swap_horiz_outlined, color: _isOrientationFinalized ? Colors.grey[700] : Colors.grey),
+                          hintText: "Orientation",
+                          hintStyle: TextStyle(color: _isOrientationFinalized ? Colors.grey[700] : Colors.grey, fontSize: 16),
+                          helperText: _isOrientationFinalized ? "Orientation selected and locked." : "Select carefully, this will be locked and cannot be changed later.",
+                          helperStyle: TextStyle(color: _isOrientationFinalized ? Colors.green : AppTheme.textGrey, fontSize: 12),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(22.0)),
+                            borderSide: BorderSide(
+                              color: _isOrientationFinalized ? Colors.grey[700]! : Colors.grey,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(22.0)),
+                            borderSide: BorderSide(
+                              color: _isOrientationFinalized ? Colors.grey[700]! : Colors.grey,
+                            ),
+                          ),
+                          disabledBorder: OutlineInputBorder( // Added for disabled state
+                            borderRadius: BorderRadius.all(Radius.circular(22.0)),
+                            borderSide: BorderSide(
+                              color: Colors.grey[700]!,
+                            ),
+                          ),
+                          contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                        ),
+                        value: selectedOrientation,
+                        isExpanded: true,
+                        icon: Icon(Icons.arrow_drop_down, color: _isOrientationFinalized ? Colors.grey[700] : Colors.grey),
+                        dropdownColor: Colors.black,
+                        style: TextStyle(color: _isOrientationFinalized ? Colors.grey[700] : Colors.white, fontSize: 16),
+                        items: orientationOptions.map((String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(value),
+                          );
+                        }).toList(),
+                        onChanged: _isOrientationFinalized
+                            ? null
+                            : (String? newValue) {
+                          setState(() {
+                            selectedOrientation = newValue;
+                            if (newValue != null) { // usernameController is always non-null
+                              String prefix = "$newValue ○ ";
+                              String currentUsername = usernameController.text;
+                              if (currentUsername.startsWith("Adam ○") || currentUsername.startsWith("Eve ○")) {
+                                currentUsername = currentUsername.substring(currentUsername.indexOf("○") + 1);
+                              }
+                              usernameController.text = prefix + currentUsername;
+                            }
+                          });
+                        },
+                      ),
+                    ),
+
+                    const SizedBox(
+                      height: 20,
+                    ),
+
                     //username
                     SizedBox(
                       width: MediaQuery.of(context).size.width - 40,
@@ -502,7 +504,7 @@ class _RegistrationScreenState extends State<RegistrationScreen>
 
                     // --- START: UNIFIED, STYLED, AND CONTROLLER-DRIVEN LOCATION DROPDOWNS ---
                     const SizedBox(height: 30),
-                    Text("Location", style: TextStyle(
+                    const Text("Location", style: TextStyle(
                         fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textGrey)),
                     const SizedBox(height: 10),
 
@@ -741,7 +743,7 @@ class _RegistrationScreenState extends State<RegistrationScreen>
                     if (selectedOrientation == 'Eve') ...[
                       // Appearance Title
                       const SizedBox(height: 30),
-                      Text("Appearance", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textGrey)),
+                      const Text("Appearance", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textGrey)),
                       const SizedBox(height: 10),
 
                       const SizedBox(
@@ -836,7 +838,7 @@ class _RegistrationScreenState extends State<RegistrationScreen>
 
                       // Lifestyle Title
                       const SizedBox(height: 30),
-                      Text("Lifestyle", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textGrey)),
+                      const Text("Lifestyle", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textGrey)),
                       const SizedBox(height: 10),
 
                       const SizedBox(
@@ -1130,7 +1132,7 @@ class _RegistrationScreenState extends State<RegistrationScreen>
 
                       // Background Title
                       const SizedBox(height: 30),
-                      Text("Background", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textGrey)),
+                      const Text("Background", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textGrey)),
                       const SizedBox(height: 10),
 
                       const SizedBox(
@@ -1214,7 +1216,7 @@ class _RegistrationScreenState extends State<RegistrationScreen>
 
                       // Social Media Title
                       const SizedBox(height: 30),
-                      Text("Social Media", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textGrey)),
+                      const Text("Social Media", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textGrey)),
                       const SizedBox(height: 10),
 
                       // Instagram
@@ -1518,7 +1520,7 @@ class _RegistrationScreenState extends State<RegistrationScreen>
                           onPressed: () {
                             Navigator.push(context, MaterialPageRoute(builder: (context) => const LoginScreen()));
                           },
-                          child: Text(
+                          child: const Text(
                             "Login",
                             style: TextStyle(
                               fontSize: 16,

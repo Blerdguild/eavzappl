@@ -15,6 +15,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:eavzappl/utils/app_theme.dart';
 
 
+
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
@@ -262,7 +263,7 @@ class NotificationDialogBox extends StatelessWidget {
                 height: 80,
                 width: 80,
                 color: Colors.grey[800],
-                child: Icon(Icons.person, color: Colors.blueGrey[200], size: 40),
+                child: Icon(Icons.person, color: AppTheme.textGrey, size: 40),
               ),
             ),
           ),
@@ -282,7 +283,7 @@ class NotificationDialogBox extends StatelessWidget {
           },
         ),
         TextButton(
-          child: Text("Dismiss", style: TextStyle(color: Colors.blueGrey[200])),
+          child: Text("Dismiss", style: TextStyle(color: AppTheme.textGrey)),
           onPressed: () {
             Navigator.of(context).pop();
           },
